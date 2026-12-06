@@ -1,0 +1,39 @@
+[Unit]
+Description=ACME DNS Prod
+After=network-online.target
+Wants=network-online.target
+ConditionPathExists=%h/containers/acme-dns/config/config.cfg
+
+[Container]
+Image=ghcr.io/syntaxbender/acme-docker:latest
+AutoUpdate=registry
+Pull=newer
+ContainerName=acme-dns
+
+# sadece localhost
+PublishPort=127.0.0.1:1053:53/tcp
+PublishPort=127.0.0.1:1053:53/udp
+PublishPort=127.0.0.1:18080:8080/tcp
+
+# === SECURITY HARDENING ===
+ReadOnly=true
+NoNewPrivileges=true
+DropCapability=all
+UserNS=keep-id
+# Konteyner ağında yetkisiz kullanıcının 53 numaralı porta bağlanabilmesi için
+Sysctl=net.ipv4.ip_unprivileged_port_start=53
+
+# volumes
+Tmpfs=/tmp:rw,nosuid,nodev,noexec,size=64m
+Volume=%h/containers/acme-dns/config:/etc/acme-dns:ro,Z
+Volume=%h/containers/acme-dns/data:/var/lib/acme-dns:rw,Z
+
+[Service]
+ExecStartPre=/usr/bin/mkdir -p -m 0700 %h/containers/acme-dns/data
+Restart=always
+RestartSec=5
+MemoryMax=256M
+CPUWeight=1024
+
+[Install]
+WantedBy=default.target
