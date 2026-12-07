@@ -1,0 +1,7 @@
+[Unit]
+Description=Prepare the rootless Podman network for CCR and Open WebUI
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/podman network create --ignore --driver bridge ccr-stack

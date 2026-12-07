@@ -1,0 +1,26 @@
+[Unit]
+Description=CCR gateway
+Wants=ccr-stack-network-setup.service
+After=ccr-stack-network-setup.service
+
+[Container]
+ContainerName=ccr-router
+Image=ghcr.io/syntaxbender/ccr-webui-stack-ccr:latest
+AutoUpdate=registry
+Network=ccr-stack
+NetworkAlias=ccr-gateway
+PublishPort=127.0.0.1:3458:8080
+EnvironmentFile=%h/.config/containers/systemd/ccr-router.env
+Volume=ccr-data:/data
+LogDriver=journald
+Notify=healthy
+StopTimeout=30
+
+[Service]
+ExecStartPre=/usr/bin/podman volume exists ccr-data
+Restart=always
+RestartSec=5
+TimeoutStartSec=300
+
+[Install]
+WantedBy=default.target
