@@ -3,6 +3,7 @@ Description=Open Terminal workspace orchestrator
 Requires=ccr-machines-api.service
 Wants=ccr-stack-network-setup.service
 After=ccr-machines-api.service ccr-stack-network-setup.service
+PartOf=ccr-machines-api.service
 ConditionPathExists=%h/.config/containers/systemd/ccr-machines.env
 
 [Container]
