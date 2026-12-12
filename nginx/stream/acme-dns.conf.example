@@ -1,0 +1,10 @@
+server {
+    listen WAN_IPV4_ADDRESS:53;
+    proxy_pass 127.0.0.1:1053;
+}
+
+server {
+    listen WAN_IPV4_ADDRESS:53 udp reuseport;
+    proxy_pass 127.0.0.1:1053;
+    proxy_responses 1;
+}

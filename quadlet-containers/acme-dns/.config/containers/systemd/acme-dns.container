@@ -2,7 +2,8 @@
 Description=ACME DNS Prod
 After=network-online.target
 Wants=network-online.target
-ConditionPathExists=%h/containers/acme-dns/config/config.cfg
+ConditionPathExists=|%h/containers/acme-dns/config/config.cfg
+ConditionPathExists=|%h/containers/acme-dns/acme-dns.env
 
 [Container]
 Image=ghcr.io/syntaxbender/acme-docker:latest
@@ -13,7 +14,8 @@ ContainerName=acme-dns
 # sadece localhost
 PublishPort=127.0.0.1:1053:53/tcp
 PublishPort=127.0.0.1:1053:53/udp
-PublishPort=127.0.0.1:18080:8080/tcp
+PublishPort=127.0.0.1:18081:8080/tcp
+PodmanArgs=--env=ACME_DNS_DOMAIN --env=ACME_DNS_NSNAME --env=ACME_DNS_NSADMIN
 
 # === SECURITY HARDENING ===
 ReadOnly=true
@@ -29,7 +31,8 @@ Volume=%h/containers/acme-dns/config:/etc/acme-dns:ro,Z
 Volume=%h/containers/acme-dns/data:/var/lib/acme-dns:rw,Z
 
 [Service]
-ExecStartPre=/usr/bin/mkdir -p -m 0700 %h/containers/acme-dns/data
+EnvironmentFile=-%h/containers/acme-dns/acme-dns.env
+ExecStartPre=/usr/bin/mkdir -p -m 0700 %h/containers/acme-dns/config %h/containers/acme-dns/data
 Restart=always
 RestartSec=5
 MemoryMax=256M
