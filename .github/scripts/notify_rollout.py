@@ -118,4 +118,4 @@ if __name__ == "__main__":
     try:
         main()
     except (RolloutError, ValueError, KeyError) as error:
-        sys.exit(str(error))
+        sys.exit(f"::error::{error}")
