@@ -4,6 +4,7 @@ After=network-online.target
 Wants=network-online.target
 ConditionPathExists=|%h/containers/acme-dns/config/config.cfg
 ConditionPathExists=|%h/containers/acme-dns/acme-dns.env
+ConditionPathExists=|/etc/quadlet-rollout/acme-dns.env
 
 [Container]
 Image=ghcr.io/syntaxbender/acme-docker:latest
@@ -32,6 +33,7 @@ Volume=%h/containers/acme-dns/data:/var/lib/acme-dns:rw,Z
 
 [Service]
 EnvironmentFile=-%h/containers/acme-dns/acme-dns.env
+EnvironmentFile=-/etc/quadlet-rollout/acme-dns.env
 ExecStartPre=/usr/bin/mkdir -p -m 0700 %h/containers/acme-dns/config %h/containers/acme-dns/data
 Restart=always
 RestartSec=5
