@@ -17,3 +17,11 @@ olduğunu kontrol et.
 Rollout'a kayıtlı bir hesapta daha önce dağıtılan birimler, tanımları
 arşivlendiğinde sonraki dağıtımda durdurulur. Sunucudaki kalıcı veriler
 bu arşive taşınmaz.
+
+## Milaskoltuk sertifikası
+
+Milaskoltuk yayında kalır. Yalnızca eski HTTP-01 sertifika tanımı arşivdedir.
+Nginx, ana alan adı ve alt alan adları için sunucudaki
+`/etc/letsencrypt/live/milaskoltukyikama.com-wildcard/` dizinini kullanır.
+İlk dağıtımdan önce bu sertifikayı DNS-01 ile al. Otomatik yenileme için
+Certbot'un DNS doğrulamasını ayrıca yapılandır.
