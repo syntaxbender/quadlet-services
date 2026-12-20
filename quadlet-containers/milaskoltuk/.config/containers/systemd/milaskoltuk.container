@@ -4,7 +4,9 @@ After=network-online.target
 Wants=network-online.target
 
 [Container]
-Image=ghcr.io/syntaxbender/milaskoltuk@sha256:f0de6e7ac20a71f84d75b98f0f39e1317ca7cb29de604a9c3f71eac11ac73ced
+Image=ghcr.io/syntaxbender/milaskoltuk:latest
+AutoUpdate=registry
+Pull=newer
 ContainerName=milaskoltuk
 
 # sadece localhost
