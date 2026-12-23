@@ -8,6 +8,15 @@ okur. Buradaki dosyalar aynı dizin yapısıyla saklanır.
 | `emrahome` | `emrahomefashion.com` |
 | `otocafe` | `otocafe-milan.syntaxbender.com` |
 | `ccrstack` | Bu repoda site tanımı yok |
+| `emailwiz` | `nginx/stream/emailwiz.conf` ve `quadlet-containers/emailwiz/.config/containers/systemd/emailwiz.container` |
+
+Emailwiz henüz dağıtılmadı. İki dosya da Emailwiz reposundaki
+`./emailwiz.sh --mode quadlet --user emailwiz --render-dir ./emailwiz-preview`
+komutunun varsayılan çıktısıdır. TCP 25, 465, 587 ve 993 için Nginx Stream
+ve aynı portlara karşılık gelen loopback bağlantıları birlikte yönetilir.
+Yeni dağıtımdan önce GHCR imajı erişilebilir olmalı. Emailwiz'in `quadlet-rollout`
+modu `/etc/emailwiz/` altında yerel ayarları ve TLS dosyalarını hazırlar.
+Bu dizini veya anahtarlarını repoya ekleme.
 
 Bir servisi yeniden dağıtmak için hesap dizinini ve varsa ilgili HTTPS ile
 sertifika dosyalarını aynı commit içinde kökteki eski yollarına taşı.

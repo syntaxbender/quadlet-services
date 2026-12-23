@@ -1,0 +1,33 @@
+# Managed by Emailwiz
+[Unit]
+Description=Emailwiz mail server
+After=network-online.target
+Wants=network-online.target
+
+[Container]
+Image=ghcr.io/syntaxbender/emailwiz:latest
+ContainerName=emailwiz
+Pull=missing
+AutoUpdate=registry
+Network=slirp4netns:port_handler=rootlesskit
+EnvironmentFile=/etc/emailwiz/mail.env
+Volume=/etc/emailwiz/tls:/run/emailwiz/tls:ro
+Volume=%h/containers/emailwiz/database:/var/lib/emailwiz
+Volume=%h/containers/emailwiz/mailboxes:/var/vmail
+Volume=%h/containers/emailwiz/dkim:/etc/postfix/dkim
+Volume=%h/containers/emailwiz/queue:/var/spool/postfix
+Volume=%h/containers/emailwiz/spamassassin:/var/lib/spamassassin
+LogDriver=journald
+PublishPort=127.0.0.1:10025:25/tcp
+PublishPort=127.0.0.1:10465:465/tcp
+PublishPort=127.0.0.1:10587:587/tcp
+PublishPort=127.0.0.1:10993:993/tcp
+
+[Service]
+ExecStartPre=/usr/bin/mkdir -p -m 0700 %h/containers/emailwiz/database %h/containers/emailwiz/mailboxes %h/containers/emailwiz/dkim %h/containers/emailwiz/queue %h/containers/emailwiz/spamassassin
+TimeoutStartSec=600
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=default.target
