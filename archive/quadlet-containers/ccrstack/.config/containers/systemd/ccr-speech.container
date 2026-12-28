@@ -8,13 +8,12 @@ ContainerName=ccr-speech
 Image=ghcr.io/syntaxbender/ccr-webui-stack-speech:latest
 AutoUpdate=registry
 Network=ccr-stack
-NetworkAlias=ccr-speech
 UserNS=keep-id:uid=1000,gid=1000
 EnvironmentFile=%h/.config/containers/systemd/ccr-speech.env
 Volume=ccr-speech-data:/home/ubuntu/.cache/huggingface/hub
 LogDriver=journald
 Notify=healthy
-StopTimeout=30
+PodmanArgs=--stop-timeout=30
 
 [Service]
 MemoryMax=2G
