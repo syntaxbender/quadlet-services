@@ -1,8 +1,10 @@
 [Unit]
+Requires=quadlet-secrets-restore.service
+After=quadlet-secrets-restore.service
 Description=Restricted Podman API for Open Terminal workers
 Requires=podman.socket ccr-machines-setup.service
 After=podman.socket ccr-machines-setup.service
-ConditionPathExists=%h/.config/containers/systemd/ccr-machines.env
+ConditionPathExists=%t/quadlet-secrets/ccr-machines.env
 
 [Container]
 ContainerName=ccr-machines-api

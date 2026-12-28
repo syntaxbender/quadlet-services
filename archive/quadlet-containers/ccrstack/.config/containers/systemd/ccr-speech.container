@@ -1,4 +1,6 @@
 [Unit]
+Requires=quadlet-secrets-restore.service
+After=quadlet-secrets-restore.service
 Description=Speaches CPU speech service for Open WebUI
 Wants=ccr-stack-network-setup.service
 After=ccr-stack-network-setup.service
@@ -9,7 +11,7 @@ Image=ghcr.io/syntaxbender/ccr-webui-stack-speech:latest
 AutoUpdate=registry
 Network=ccr-stack
 UserNS=keep-id:uid=1000,gid=1000
-EnvironmentFile=%h/.config/containers/systemd/ccr-speech.env
+EnvironmentFile=%t/quadlet-secrets/ccr-speech.env
 Volume=ccr-speech-data:/home/ubuntu/.cache/huggingface/hub
 LogDriver=journald
 Notify=healthy

@@ -1,4 +1,6 @@
 [Unit]
+Requires=quadlet-secrets-restore.service
+After=quadlet-secrets-restore.service
 Description=Otocafe Prod
 After=network-online.target
 Wants=network-online.target
@@ -7,7 +9,7 @@ Wants=network-online.target
 Image=ghcr.io/syntaxbender/otocafe:latest
 AutoUpdate=registry
 ContainerName=otocafe
-EnvironmentFile=%h/.config/containers/systemd/otocafe.env
+EnvironmentFile=%t/quadlet-secrets/otocafe.env
 
 # sadece localhost
 PublishPort=127.0.0.1:3000:3000

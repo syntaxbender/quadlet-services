@@ -34,3 +34,20 @@ Nginx, ana alan adı ve alt alan adları için sunucudaki
 `/etc/letsencrypt/live/milaskoltukyikama.com-wildcard/` dizinini kullanır.
 İlk dağıtımdan önce bu sertifikayı DNS-01 ile al. Otomatik yenileme için
 Certbot'un DNS doğrulamasını ayrıca yapılandır.
+
+## CCR ve Otocafe için Valhalla
+
+Bu iki arşivdeki Quadlet tanımları, `%t/quadlet-secrets/<servis>.env` yolunu kullanır.
+Kullanıcının systemd yöneticisi `%t` yerine `/run/user/<UID>` koyar. Bunları
+etkinleştirmeden önce [Rollout'ta Valhalla'yı](https://github.com/syntaxbender/quadlet-rollout#valhalla)
+yapılandır ve ilgili hesabın ilk şifreli gönderimini doğrula.
+
+| Hesap | Gereken ENV dosyaları |
+| --- | --- |
+| `ccrstack` | `ccr-router.env`, `ccr-webui.env`, `ccr-speech.env`, `ccr-machines.env` |
+| `otocafe` | `otocafe.env` |
+
+`ccr-machines-api` yalnızca `ccr-machines.env` dosyasının varlığını kontrol eder.
+Özel GHCR imajının okuma yetkisi ayrıca `%h/.config/containers/ccr-ghcr.json` ile
+sağlanır. Bu dosyaları Git'e ekleme. Yeniden başlatmada
+`quadlet-secrets-restore.service` yereldeki son başarılı şifreli sürümü açar.

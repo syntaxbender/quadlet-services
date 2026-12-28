@@ -1,4 +1,6 @@
 [Unit]
+Requires=quadlet-secrets-restore.service
+After=quadlet-secrets-restore.service
 Description=CCR gateway
 Wants=ccr-stack-network-setup.service
 After=ccr-stack-network-setup.service
@@ -9,7 +11,7 @@ Image=ghcr.io/syntaxbender/ccr-webui-stack-ccr:latest
 AutoUpdate=registry
 Network=ccr-stack
 PublishPort=127.0.0.1:3458:8080
-EnvironmentFile=%h/.config/containers/systemd/ccr-router.env
+EnvironmentFile=%t/quadlet-secrets/ccr-router.env
 Volume=ccr-data:/data
 LogDriver=journald
 Notify=healthy
